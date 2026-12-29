@@ -1,0 +1,5 @@
+const m=document.getElementById('menu'),n=document.querySelector('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'));
+const f=document.getElementById('quote');if(f)f.onsubmit=async e=>{e.preventDefault();const s=document.getElementById('status'),b=f.querySelector('button');
+if(!f.querySelector('[name=services]:checked'))return s.textContent='Choose at least one service.';
+if(f.action.includes('YOUR_FORM_ID'))return s.textContent='The form is not connected yet. Please contact us by phone or email.';
+b.disabled=true;s.textContent='Sending…';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0;f.reset();s.textContent='Thank you. Your request has been sent.'}catch{s.textContent='Your request was not sent. Please try again or WhatsApp us.'}b.disabled=false};
